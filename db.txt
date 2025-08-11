@@ -1,0 +1,108 @@
+USE library_system;
+
+-- Insert Users (Admin and Staff)
+INSERT INTO users (name, email, password, user_type) VALUES
+('Alice Johnson', 'alice@example.com', 'password1', 'Admin'),
+('Bob Smith', 'bob@example.com', 'password2', 'Staff'),
+('Charlie Davis', 'charlie@example.com', 'password3', 'Staff'),
+('Diana Prince', 'diana@example.com', 'password4', 'Admin'),
+('Ethan Hunt', 'ethan@example.com', 'password5', 'Staff'),
+('Fiona Glenanne', 'fiona@example.com', 'password6', 'Staff'),
+('George Martin', 'george@example.com', 'password7', 'Staff'),
+('Hannah Lee', 'hannah@example.com', 'password8', 'Admin'),
+('Ian Wright', 'ian@example.com', 'password9', 'Staff'),
+('Jill Taylor', 'jill@example.com', 'password10', 'Staff');
+
+-- Create Database
+CREATE DATABASE library_system;
+
+-- Use Database
+USE library_system;
+
+-- Users Table
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    user_type ENUM('Admin', 'Staff') DEFAULT 'Staff',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Books Table
+CREATE TABLE books (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(255) NOT NULL,
+    isbn VARCHAR(50) UNIQUE,
+    published_year YEAR,
+    available_copies INT DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Members Table
+CREATE TABLE members (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20),
+    address TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Transactions Table
+CREATE TABLE transactions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    book_id INT NOT NULL,
+    member_id INT NOT NULL,
+    borrow_date DATE,
+    return_date DATE,
+    status ENUM('Borrowed', 'Returned') DEFAULT 'Borrowed',
+    FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE,
+    FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+);
+
+
+
+
+
+
+
+-- Insert Books
+INSERT INTO books (title, author, isbn, published_year, available_copies) VALUES
+('To Kill a Mockingbird', 'Harper Lee', '9780061120084', 1960, 5),
+('1984', 'George Orwell', '9780451524935', 1949, 3),
+('The Great Gatsby', 'F. Scott Fitzgerald', '9780743273565', 1925, 4),
+('Pride and Prejudice', 'Jane Austen', '9780141439518', 1813, 6),
+('The Catcher in the Rye', 'J.D. Salinger', '9780316769488', 1951, 2),
+('Moby-Dick', 'Herman Melville', '9781503280786', 1851, 3),
+('War and Peace', 'Leo Tolstoy', '9780199232765', 1869, 1),
+('The Hobbit', 'J.R.R. Tolkien', '9780547928227', 1937, 5),
+('Fahrenheit 451', 'Ray Bradbury', '9781451673319', 1953, 4),
+('Jane Eyre', 'Charlotte Brontë', '9780142437209', 1847, 2);
+
+-- Insert Members
+INSERT INTO members (name, email, phone, address) VALUES
+('Michael Scott', 'michael@example.com', '555-1234', '1725 Slough Ave'),
+('Pam Beesly', 'pam@example.com', '555-5678', '123 Paper Rd'),
+('Jim Halpert', 'jim@example.com', '555-8765', '456 Sales St'),
+('Dwight Schrute', 'dwight@example.com', '555-4321', '789 Beet Farm'),
+('Angela Martin', 'angela@example.com', '555-2468', '101 Cat Lane'),
+('Kevin Malone', 'kevin@example.com', '555-1357', '202 Accountant Blvd'),
+('Oscar Martinez', 'oscar@example.com', '555-9753', '303 Finance Dr'),
+('Stanley Hudson', 'stanley@example.com', '555-8642', '404 Pretzel Pkwy'),
+('Phyllis Vance', 'phyllis@example.com', '555-3579', '505 Sales Ln'),
+('Ryan Howard', 'ryan@example.com', '555-4682', '606 Temp Rd');
+
+-- Insert Transactions
+INSERT INTO transactions (book_id, member_id, borrow_date, return_date, status) VALUES
+(1, 1, '2025-08-01', '2025-08-10', 'Returned'),
+(2, 2, '2025-08-03', NULL, 'Borrowed'),
+(3, 3, '2025-07-25', '2025-08-05', 'Returned'),
+(4, 4, '2025-08-02', NULL, 'Borrowed'),
+(5, 5, '2025-08-05', NULL, 'Borrowed'),
+(6, 6, '2025-07-20', '2025-07-30', 'Returned'),
+(7, 7, '2025-08-07', NULL, 'Borrowed'),
+(8, 8, '2025-07-28', '2025-08-07', 'Returned'),
+(9, 9, '2025-08-06', NULL, 'Borrowed'),
+(10, 10, '2025-08-01', '2025-08-12', 'Returned');
